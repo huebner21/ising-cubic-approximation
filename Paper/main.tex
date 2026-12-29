@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\PaperTitle}{Intervals of Ising critical couplings near the cubic lattice}
+\newcommand{\ShortTitle}{Ising critical couplings near the cubic lattice}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={K. Hübner},
+  pdfsubject={Local graph convergence and magnetic critical points},pdfkeywords={Ising model, critical coupling, quasi-transitive graphs, local convergence}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\ShortTitle}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\Cov}{Cov}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries \PaperTitle\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{10pt}
+\begin{abstract}
+We prove that the Ising critical coupling can vary over an interval even when the frequencies of all neighbourhoods up to a prescribed radius are fixed. We sample a site uniformly from a finite fundamental domain. The frequency of a neighbourhood is the probability of seeing that pattern of sites and bonds around the sampled site. Our graphs have six neighbours per site and the same ferromagnetic interaction on every bond. We join periodic boxes to graphs with adjustable magnetic response and use a path inequality to control the effect of removing bonds. As the spacing $L$ between connections grows, a typical neighbourhood approaches that of the simple-cubic lattice. The critical couplings fill an interval of length at least $cL^{-6}$ inside $[K_3-CL^{-2},K_3+CL^{-1/12}]$, where $K_3$ is the lattice critical coupling. Fixing the neighbourhood frequencies leaves a smaller interval, so two systems with identical local data can be in opposite magnetic phases at the same coupling. For each sufficiently large even $L$, we give an integer polynomial whose unique root in $[1/6,21/50]$ is $\tanh u_L$, where $u_L$ is the left endpoint of the full interval. Both these transcendental endpoints and rational critical couplings from the intervals converge to $K_3$, whose arithmetic nature remains open. The proof extends to $\mathbb Z^d$ for every $d\ge2$ and assumes no critical exponents.
+\end{abstract}
+
+\section{What can a local observation tell us about the transition?}
+
+Suppose we know the interaction strength of a ferromagnet and the exact frequencies of all neighbourhoods out to a given distance. Can we tell whether the system has spontaneous magnetization? We study this question for the Ising model on infinite graphs, where a neighbourhood records the sites and bonds before any spins are sampled.
+
+Our examples give two systems with the same local data and opposite answers at the same coupling. Moreover, we can require that almost every sampled neighbourhood be a piece of the simple-cubic lattice and that both critical couplings be close to the cubic value. The observation radius can grow without bound along the sequence.
+
+The construction separates two effects of the bonds that join large boxes. Their density controls what a typical vertex sees. Their number and the correlations between their endpoints control how a small magnetization propagates from one box to the next. We arrange these connections so that the transition can vary over an interval, then bound the distance of the entire interval from the lattice transition.
+
+\paragraph{Model and choice of root.}
+Let $G$ be a connected, locally finite graph. For a finite set of vertices $W$ write $E(W)$ for the edges with both endpoints in $W$. With free boundary conditions the weight of a spin configuration $\sigma\in\{-1,1\}^W$ is
+\[
+ \exp\left(K\sum_{\{x,y\}\in E(W)}\sigma_x\sigma_y+h\sum_{x\in W}\sigma_x\right).
+\]
+The sum runs over unordered internal bonds, each counted once, and $K=J/(k_{\mathrm B}T)$ is common to all bonds. Write $t=\tanh K$. On an infinite graph $G$ we exhaust by finite sets with free boundary at uniform field $h>0$, then let $h$ decrease to zero. Write $m_G(K)$ for the limiting mean at a fixed site and
+\[
+ K_c(G)=\inf\{K>0:m_G(K)>0\},\qquad K_d=K_c(\Z^d).
+\]
+Griffiths' inequalities~\cite{gks} give both limits by monotonicity. A path of length $\ell$ transfers a lower bound on the mean at one end to the other with a factor $t^\ell$, so the threshold is independent of the site. We use the magnetic transition throughout. Positive constants $c_d,C_d$ may change from line to line.
+
+A graph is \emph{quasi-transitive} if its automorphisms have finitely many vertex orbits. We specify a subgroup acting freely with finitely many orbits and take a finite fundamental domain $\mathcal D$, one site from each orbit of this subgroup. Choose the root $o$ uniformly from $\mathcal D$. Write $B_r(G,o)$ for the rooted subgraph induced by the vertices within graph distance $r$ of $o$ in the full graph. The frequency of a rooted graph $H$ is
+\[
+ \mu_r(G)(H)=\mathbb P\bigl(B_r(G,o)\simeq H\bigr)
+ =\frac{|\{x\in\mathcal D:B_r(G,x)\simeq H\}|}{|\mathcal D|}.
+\]
+Thus $\mu_r(G)$ describes the local geometry before any spins are sampled. The choice of representative within an orbit does not affect the count.
+
+\subsection{The approximation theorem}
+
+The integer $L$ measures the spacing between connections in a periodic box of side $M=4L^2$. In particular $L$ is a length in lattice units, independent of the observation radius $r$. We write $d$ for the dimension of the lattice and set $y_+=\max\{y,0\}$.
+
+\begin{theorem}\label{main}
+Fix $d\ge2$. For every sufficiently large even $L$ there is a family of infinite connected simple bipartite quasi-transitive graphs of degree $2d$ with the following properties.
+\begin{enumerate}
+\item For the sampled root $o$, uniformly over the family and integers $r\ge0$,
+\[
+ \mathbb P\big(B_r(G,o)\simeq B_r(\Z^d,0)\big)
+    =\left(1-\frac{2r}{M}\right)_+ + O_d(L/M).
+\]
+\item The set of critical couplings is a closed interval $I_{d,L}$ of positive length. For constants $C_d,c_d>0$ depending only on $d$,
+\[
+  I_{d,L}\subseteq [K_d-C_d a_d(L),\,K_d+C_d b_d(L)],
+  \qquad |I_{d,L}|\ge c_d L^{-2d},
+\]
+where the two error bounds are given in Table~\ref{rates}.
+\item Every computable real in the interval can be realized by a graph whose finite rooted balls can be generated algorithmically. In particular there are sequences with rational critical couplings, and others with transcendental critical couplings, converging to the same $K_d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Dimension & Below $K_d$, $a_d(L)$ & Above $K_d$, $b_d(L)$\\
+\midrule
+$2$ & $(\log L)^2/L$ & $(\log L)^2/L$\\
+$3$ & $L^{-2}$ & $L^{-1/12}$\\
+$4$ & $L^{-5}\log L$ & $L^{-1/8}$\\
+$d\ge5$ & $L^{-(d+1)}$ & $L^{-(d-2)/(4d)}$\\
+\bottomrule
+\end{tabular}
+\caption{Uniform bounds for the constructed intervals. The spacing $L$ corresponds to a periodic box of side $4L^2$. The powers are sufficient for the comparison and are not estimates of critical exponents.}\label{rates}
+\end{table}
+
+At radius $r=o(M)$ the probability in part 1 tends to one. At radius $M/4$ it tends to one half. A site near a connection can detect it within a few steps.
+
+\paragraph{A limit formula for the simple-cubic lattice.}
+Write $u_L$ for the left endpoint of $I_{3,L}$. For each sufficiently large even $L$, Section~\ref{endpoint} gives an explicit polynomial $P_L$ with integer coefficients whose unique root in $[1/6,21/50]$ is $t_L=\tanh u_L$. By Theorem~\ref{main},
+\[
+ K_c(\Z^3)=\lim_{\substack{L\to\infty\\ L\ \mathrm{even}}}\arctanh t_L,
+ \qquad
+ -C L^{-2}\le \arctanh t_L-K_3\le C L^{-1/12}.
+\]
+Each $u_L$ is transcendental. Choosing a rational critical coupling from each $I_{3,L}$ gives another sequence with the same limit. The formula leaves open both a closed form for $K_3$ and the question of whether $K_3$ is rational, algebraic irrational or transcendental.
+
+\subsection{Fixing the entire distribution at a finite radius}
+
+There is more freedom than the first part of the theorem suggests. We can keep the frequencies of even the exceptional neighbourhoods exactly the same.
+
+\begin{theorem}\label{indist}
+Fix $d,L$ as in Theorem~\ref{main}. For each $K_0$ in the interior of $I_{d,L}=[u,v]$ there is a graph $G_0$ in the family with $K_c(G_0)=K_0$ such that, for every integer $r\ge0$,
+\[
+ \big\{K_c(G):G\text{ in the family},\ \mu_r(G)=\mu_r(G_0)\big\}
+ \ \supseteq\ [K_0-\eta_r,K_0+\eta_r],
+\]
+where one may take
+\[
+ \eta_r=\min\{K_0-u,\,v-K_0,\,c_d L^{-2d}e^{-C_d r}\}.
+\]
+\end{theorem}
+
+Choose one threshold below $K_0$ and one above it in this smaller interval. At coupling $K_0$ the first graph has positive spontaneous magnetization and the second has zero spontaneous magnetization. Both give exactly the same law for a sampled radius-$r$ neighbourhood. The two graphs may depend on $r$. For example, take $K_0=(u+v)/2$ and let $r=L$. Both graphs give the same neighbourhood frequencies, and a sampled ball is a lattice ball with probability $1-O_d(1/L)$. Even an observer who knows the frequencies of all the exceptions cannot distinguish the two phases from this information alone.
+
+\paragraph{What is special about an interval?}
+Opposite phases alone are easy to arrange. Compare $\Z^3$ with the infinite cylinder $\Z\times(\Z/N\Z)^2$ for even $N>2r+1$. Every ball of radius $r$ is cubic in both graphs. Yet the cylinder has no transition at finite $K$. In the free random-cluster representation recalled in Section~\ref{plane}, the conditional probability of an open edge is at most $1-e^{-2K}$. Each successive transverse cut of $N^2$ bonds is therefore completely closed with conditional probability at least $e^{-2KN^2}$. The probability of a connection decays geometrically in axial distance, giving finite susceptibility and hence zero spontaneous magnetization by concavity~\cite{ghs}. Theorem~\ref{indist} instead keeps both thresholds finite and close to $K_3$, with a continuum of choices between them.
+
+\paragraph{Why the sampling rule matters.}
+In dimension three, requiring the cubic ball of radius three at \emph{every} site would prevent an interval. Benjamini and Ellis~\cite[Proposition 11]{be} imply that each such connected graph is a lattice quotient. Its deck group lies in a finite extension of $\Z^3$, so it is finitely generated. Only countably many quotients occur. Even a uniform bound $b$ on the number of vertex orbits would suffice for this obstruction once one ball of radius $b+2$ is cubic. Indeed every orbit occurs within $b-1$ steps of its centre, by connectedness of the orbit graph.
+
+\subsection{Previous work and proof strategy}
+
+The convergence of critical parameters under lattice approximation has precedents in random-cluster percolation. Bodineau~\cite{bod} proved equality of the slab and bulk FK--Ising thresholds in dimensions $d\ge3$, and Severo~\cite{sev} later gave a shorter proof. For integer cluster weight $q\ge2$, Duminil-Copin and Tassion~\cite[Theorem 2]{slabs} proved convergence on periodic slabs with at least three infinite directions. Our approximants are trees of graphs. We seek a whole interval of magnetic critical couplings at each scale and control its distance from the prescribed lattice value.
+
+Koz\'akov\'a~\cite[Theorem I.6, Corollary I.7 and Chapter IV]{thesis} developed Ising recursions on trees of finite pieces and gave a susceptibility equation for free products of finite transitive graphs. Mozeika and Coolen~\cite{mc} developed a cluster recursion on hypercubic Bethe lattices. Blanchi~\cite{blanchi,speed} varied the graph itself to obtain intervals for independent percolation and other graph parameters.
+
+Our companion paper~\cite{comp} prescribes the critical coupling of a Cayley graph while keeping its neighbourhoods fixed up to any chosen finite radius. Here we use its fixed-temperature result. Proposition~2 of that paper gives an interval of susceptibilities for a single building block and controls how much the interval shrinks when some choices of graph are fixed. Section~\ref{tuning} states the result in the form needed here.
+
+Our contribution is to control the location and width of the interval as the graph approaches the lattice, even with exact local constraints. Sections~\ref{blocks} and~\ref{tuning} express the transition through two sums of spin correlations. Varying one sum produces an interval. Estimating the other locates it. Below the transition we sample a Fourier transform on a sparse grid (Section~\ref{hot}). Above it we use a path inequality to control the effect of removing bonds (Sections~\ref{path}--\ref{route}). Section~\ref{plane} treats dimension two. Section~\ref{finish} proves both theorems, and Section~\ref{meaning} discusses the limit.
+
+\section{Joining two kinds of blocks}\label{blocks}
+
+Call a vertex awaiting one external bond a \emph{port}. On the cubic torus
+$T_M=(\Z/M\Z)^d$ of side $M=4L^2$, delete the last-coordinate bonds from
+$(Li,0)$ to $(Li,1)$ for $i\in(\Z/(M/L)\Z)^{d-1}$. These endpoints are the ports of the first block $A$. Its horizontal layers and the intact vertical steps keep it connected. Fix one port $o=0$.
+
+For the second block $B$ start with a bipartite Cayley graph $H$ of degree $b=2d-1$. Replace each edge by a chain of $k$ disjoint copies of
+\[
+  D=K_{2d,2d}\setminus\{ab'\},
+\]
+the complete bipartite graph with one edge removed. Use its endpoints $a,b'$ as terminals. Join the first and last terminals to the old endpoints and successive copies to each other by single bonds. Every new site has degree $2d$ and each old site is now a port. The length parity between old endpoints is odd, so bipartiteness is preserved.
+
+Join a fresh $B$ to each port of $A$ by one bond. At each unused port of these copies attach a fresh $A$, and continue indefinitely. Every vertex now has degree $2d$. Flipping the colours of an entire new block if necessary gives a bipartition. Each joining bond is a bridge.
+
+\subsection{Local geometry}
+
+The translations by $L$ in the first $d-1$ coordinates and the reflection $z\mapsto1-z$ in the last generate a group $P$ of order $2(M/L)^{d-1}$. It acts freely on $A$ since $M$ is even, and transitively on its ports. The full group $Q$ defining $H$ acts regularly on the ports of $B$. Fix labels for the $2d$ vertices in each half of a copy of $D$, using the same label for the two terminals. Reversing the orientation of an old edge reverses the order of its copies and exchanges their halves, preserving labels. Each new site identifies a directed old edge by the half containing it, an index from that end and a label. Thus its stabilizer is trivial.
+
+To describe the whole graph without choices, put $\Gamma=P*Q$ and take one block at each coset $gP$ and $gQ$. For example, identify $(gp,x)$ with $(g,px)$ for $x\in A$ and $p\in P$. Edge $g$ joins the distinguished ports in the copies with representative $g$. Regularity on the ports uses each one once. Free-product normal form makes the incidence graph a tree. Left multiplication acts freely with
+\[
+ n_A=ML^{d-1}/2,\qquad n_B=1+2dbk
+\]
+vertex representatives of the two kinds. We keep the same indexing of representatives throughout the family, using the directed generator, the copy index and the site label for new sites in $B$. The first count divides the torus volume by $|P|$. The second counts one old site and the labelled halves of chains starting there.
+
+The stated root law is unimodular. Indeed for any nonnegative invariant transport, sum first over pairs of representatives $u,v$ and then over $\gamma\in\Gamma$. Replacing the pair $(u,\gamma v)$ by $(\gamma^{-1}u,v)$ exchanges total mass sent and received after summation. The probability of a root of type $B$ is $n_B/(n_A+n_B)$. Conditional on type $A$, the rooted ball has the law obtained by sampling a uniform torus site. 
+\paragraph{How far does the lattice extend?}
+Conditional on type $A$, let $D_o$ be the distance to the nearest port. This is the same as in the intact torus, since a shortest path to its first port uses no removed edge. If $V$ is the cyclic distance of the last coordinate to $\{0,1\}$, rounding the horizontal coordinates to multiples of $L$ gives
+\[
+ V\le D_o\le V+(d-1)L/2,\qquad
+ \mathbb P(V>s\mid A)=\big(1-(2s+2)/M\big)_+\quad(s=0,1,\ldots).
+\]
+If $D_o>r$ and $2r+1<M$, the ball is a lattice ball. Conversely, if $D_o\le r-2$, the ball contains a bridge from a port within distance $r-2$ of the root. In a lattice ball any edge starting that close to the root belongs to a unit square entirely inside the ball. A bridge cannot lie on a square. Thus the desired probability conditional on $A$ lies between the two corresponding distance bounds. When $2r+1\ge M$ use zero as the lower bound, and for $r<2$ use one as the upper bound. The two bounds differ from $(1-2r/M)_+$ by at most $O_d(L/M)$. Since type $B$ has probability $O_d(1/(ML^{d-1}))$, this proves part 1 of Theorem~\ref{main}.
+
+\subsection{A magnetic signal through one generation}
+
+Write $G_U(x,y)$ for free zero-field correlations in a graph $U$. The susceptibility $\chi_U$ sums the correlations from its root, including the diagonal. Define the two sums over exits by
+\[
+ X(K)=\sum_{v\in P_A\setminus\{o\}}G_A(o,v),\qquad
+ Y(K)=\sum_{v\in P_B\setminus\{o'\}}G_B(o',v),
+\]
+where $P_A,P_B$ are the port sets and $o'$ is the entrance port of $B$. A signal entering at one port must leave through another. This is the reason for omitting the arrival site in both sums.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth, every node/.style={font=\small}]
+\foreach \x/\k/\s in {0/A/X,5.3/B/Y}{
+ \draw[rounded corners=5pt,fill=sea!5,draw=sea,thick] (\x,0) rectangle ++(3.35,1.56);
+ \node[anchor=north,text=ink] at (\x+1.675,1.49) {Block $\k$};
+ \foreach \y in {.23,.63,1.03}{
+   \draw[sea,thick] (\x,.63) -- (\x+3.35,\y);
+   \fill[ink] (\x+3.35,\y) circle(2pt);}
+ \fill[ink] (\x,.63) circle(2pt);
+ \node[anchor=north] at (\x+1.675,-.02) {Exit sum $\s$};
+ \draw[->,ink,thick] (\x+3.43,.63) -- node[above] {bridge $t$} (\x+5.25,.63);
+}
+\node[anchor=west,text=ink] at (10.6,.63) {next $A$};
+\end{tikzpicture}
+\caption{One route through two generations. The lines inside a block represent correlations from the entrance to different exits. Every exit leads to its own fresh block. Summing over the exits and crossing two bridges gives the factor $XtYt$.}
+\end{figure}
+
+Summing the spins in the chains at zero field gives
+\[
+ s=t^{k+1}G_D(a,b')^k,\qquad t^{4k+1}\le s\le t^{k+1},\qquad
+ Y=\chi_H(s)-1.                                                   \tag{1}
+\]
+Here and below the argument of $\chi_H$ denotes the hyperbolic tangent of the coupling. For one copy expand the two attaching weights, apart from constants, as $1+t\sigma_u\sigma_a$ and $1+t\sigma_{b'}\sigma_v$. Spin reversal cancels the linear terms. Successive two-terminal correlations multiply, and a three-edge detour inside $D$ gives $G_D(a,b')\ge t^3$ by Griffiths. Use finite complete replacements before exhaustion.
+
+We work in the compact window $1/(2d)\le t\le21/50$. It contains $\tanh K_d$ in its interior by the simple-path bound below and comparison with the square lattice, where $\tanh K_2=\sqrt2-1$~\cite{bdc}. Take $k=1$ for $d=2,3$. For $d\ge4$ fix an integer $k$ large enough that with $u=(21/50)^{k+1}$,
+\[
+ (b-1)u<1,\qquad (21/50)^2 bu/(1-(b-1)u)<3/5 .
+\]
+These inequalities hold also for the specified smaller dimensions. The even-subgraph expansion gives
+$\chi_H(s)\le C_b(s):=1+bs/(1-(b-1)s)$, by removing a simple path between the sources and bounding the remaining even sum by the full denominator. There are at most $b(b-1)^{j-1}$ paths of length $j$. For any graph of maximum degree $b$ this also excludes spontaneous order when $(b-1)s<1$ by the concavity inequality of Griffiths, Hurst and Sherman~\cite{ghs}.
+
+The lower bound $Y\ge bs$ follows from the neighbours in $H$. The whole susceptibility of $B$ is finite since every new site lies a bounded distance from an old one with bounded multiplicity. Indeed Griffiths along a connecting path bounds its correlation from the root by a constant times the correlation to that old site. Consequently
+\[
+  c_d X\le F(K):=t^2 X(K)Y(K)\le (3/5)X.                         \tag{2}
+\]
+In dimension three the upper constant can be taken to be $194481/368000$.
+
+\paragraph{Relation to the free-product equation.}
+In Koz\'akov\'a's notation the mean total spin in a finite factor, conditional on its root spin being positive, equals $\chi_i$ by spin reversal. For two factors the temperature-dependent condition in~\cite[\S V.1, pp.~36--38, (V.4)]{thesis} is
+\[
+           \chi_1\chi_2-\chi_1-\chi_2=0,
+           \qquad\text{or equivalently}\qquad
+           (\chi_1-1)(\chi_2-1)=1.
+\]
+There the copies meet at vertices. Here only selected sites connect to other pieces, the connecting bonds contribute $t^2$ per two generations, and the adjustable piece is infinite. We use the same response principle. The following direct argument establishes the two strict implications for this geometry and requires no uniqueness assumption at equality.
+
+\begin{lemma}\label{criterion}
+In the stated window, $F<1$ implies zero spontaneous magnetization and $F>1$ implies positive spontaneous magnetization. The latter implication holds at any coupling where finite subgraphs with finitely many exits already give a product greater than one.
+\end{lemma}
+\begin{proof}
+At zero field, conditioning on a spin where a branch attaches shows that the branch partition sum is independent of its sign. Correlations along the unique chain of blocks multiply, each bridge contributing $t$. This argument holds first for finite trees of finite pieces. For two fixed sites exhaust the finite chain of intervening blocks and then sum nonnegative correlations over the target sites. Root the graph at a port $o$ of a block $A$. The first step out of this block can use any port, including $o$, giving the factor $(1+X)t$. Thereafter the arrival port is excluded and each pair of generations contributes the factor $F$. Thus for $F<1$ the susceptibility is
+\[
+ \chi_{G,o}=\chi_A+(1+X)t\,\frac{\chi_B+tY\chi_A}{1-F}<\infty .
+\] The finite root mean at $h>0$ is at most $h$ times the zero-field susceptibility by GHS. The prescribed order of limits gives zero.
+
+For $F>1$ choose finite rooted subgraphs with finitely many exit ports retaining the strict inequality, by monotone approximation. Use these same pieces in each generation, carrying the entrance to the chosen root by symmetry. A branch of root mean $v$ contributes field $\arctanh(tv)$ to its parent port. Let $g_i(v,h)$ be the entrance mean in piece $i$ with common field $h$ and this additional field at each chosen exit. At $(0,0)$ its $v$ derivative is $t$ times the corresponding finite exit sum. The composition of the two maps at zero field therefore has derivative greater than one at zero. It is at least $(1+\eta)v$ on $0<v\le\epsilon$ for some $\epsilon,\eta>0$. Positive field only increases the maps. Starting at zero, for every $h>0$ the first iterate is positive and some iterate reaches $\epsilon$. The required depth may depend on $h$. The finite tree embeds in the full graph, so Griffiths gives a lower bound independent of $h$ after exhaustion.
+\end{proof}
+
+\section{How to vary the transition}\label{tuning}
+
+The box $A$ is fixed. We vary the graph inside $B$ to control $Y$ in $F=t^2XY$. We need an interval of responses at each temperature, with the same two graphs attaining the endpoints throughout the window.
+
+\subsection{The input from Cayley graphs}
+
+Write $m=3$ for $d=2$ and $m=5$ for $d\ge3$. First consider the adjustable graph alone, before adding any extra generators or replacing edges by chains. Denote its free susceptibility, including the entrance site, by $R_\omega(s)$ at coupling $\arctanh s$. The index $\omega$ records a sequence of binary choices. A \emph{prefix} specifies finitely many of the initial choices in their prescribed order.
+
+\begin{lemma}[Fixed-temperature response, from {\cite[Proposition 2]{comp}}]\label{tune}
+There is a family of infinite connected simple bipartite marked Cayley graphs of degree $m$ with the following properties for every $s$ in (1) throughout our coupling window.
+\begin{enumerate}
+\item After any prefix, the responses fill a closed interval. Its minimum and maximum come from completing with all zeros and all ones, respectively. For $m=5$ the unrestricted maximum comes from the regular tree.
+\item The choices are arranged in finite levels. If the next choice is at level $i$, the two possible continuations give intervals that overlap by at least $c_d e^{-C_d i}$. The unrestricted interval thus has length at least $c_d>0$.
+\item Changing decisions from level $i$ onwards leaves all return tests of length less than $4i$ unchanged. The generator labels and their inverse pairings are fixed. The response is jointly continuous in $s$ and the decisions. For computable $s$ and a computable target in a prefix interval, a completion realizing the target can be computed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The parameter called $t$ in Proposition~2 of~\cite{comp} is $s$ here. By (1) and $k\ge1$ we have
+\[
+ s_{\min}:=(2d)^{-(4k+1)}\le s\le(21/50)^{k+1}\le441/2500<9/50 .
+\]
+Apply that proposition with the rational lower cutoff $s_{\min}$ and degree $m$. The starting level can be fixed in terms of $d$ alone, independently of $K$ and $L$. The overlap at this first level gives the stated uniform lower bound on the full width.
+\end{proof}
+
+\subsection{From the factor to the whole graph}
+
+Put $j=b-m$, where $b=2d-1$ is the degree needed before the chain replacement. For $j=0$ we already have the desired degree. Otherwise take the free product of the chosen group with $j$ new involutions. In graph terms we connect copies of the old graph in a tree, with one bridge per new generator at each site. If $R$ denotes the old susceptibility and $U$ the new one at $s$, the response $V$ in the branch after cutting one specified new bridge is independent of its label. Factorization across bridges gives
+\[
+ U=R+jsRV,\qquad U=V+sV,\qquad
+ U=\frac{R}{1-jsR/(1+s)}.                                        \tag{3}
+\]
+The bound $(b-1)s<1$ ensures finiteness. This transformation is strictly increasing with derivative at least one. With $j=0$ use $U=R$.
+
+By (1) we have $Y=U-1$. Each individual $F$ is continuous and strictly increasing because its first factor $t^2$ is strictly increasing and the other factors are positive and nondecreasing. Continuity follows from Lemma~\ref{tune} and (3). Denote the two extreme functions by $F_-$ and $F_+$. It therefore suffices to find two couplings, one where $F_+<1$ and a larger one where $F_->1$. They bracket every crossing. Write $u$ for the root of $F_+=1$ and $v$ for that of $F_-=1$. Then $u<v$. For every $K\in[u,v]$ one can choose a graph such that
+\[
+                     U=1+\frac{1}{t^2 X(K)}.                       \tag{4}
+\]
+Freeze that choice. Lemma~\ref{criterion} and strict increase give critical coupling $K$ on this graph, regardless of the magnetization at equality. Every other crossing is within these same endpoints.
+
+\paragraph{How wide is the interval?}
+At $v$, the uniform response gap and the upper bound on $Y$ imply $\log F_+(v)\ge c_d>0$. For a positive sum of finite-graph pair correlations on $n$ edges, the high-temperature expansion writes it as a ratio of polynomials in $t$ with nonnegative coefficients and degree at most $n$. Dropping the derivative of the denominator bounds its logarithmic derivative in $K$ by $nt'/t$. Thus $(\log X)'\le C_d M^d$. For $Y$, the chain variable in (1) has bounded derivative and $\chi_H$ is uniformly Lipschitz in $s$. Indeed Lebowitz's four-point inequality~\cite[p.~91, Remarks (i)]{lebowitz} bounds the derivative in $\arctanh s$ of a finite susceptibility by $bC_b(s)^2$, after summing the two cross products. Pass the Lipschitz estimate to the limit. Since $Y$ is bounded below, every $\log F$, including $\log F_+$, has Lipschitz constant at most $C_d M^d$. Comparing with $\log F_+(u)=0$ yields $v-u\ge c'_d M^{-d}$.
+
+\section{Below the lattice transition in dimensions three and higher}\label{hot}
+
+The ports occupy a grid in two adjacent layers. Summing a bound for the full susceptibility would ignore most of the benefit of this spacing. Instead we sample its Fourier transform.
+
+\subsection{Two facts about the intact torus}
+
+Use the unnormalized transform $\widehat G(p)=\sum_x G_{T_M}(0,x)e^{ip\cdot x}$ at momenta $p\in(2\pi/M)\Z^d$ in the principal zone. It is nonnegative by positive semidefiniteness. In our convention the infrared bound reads
+\[
+  \widehat G(p)\le\frac{1}{2K\sum_j(1-\cos p_j)}\le C_d |p|^{-2}
+  \qquad(p\ne0).                                                   \tag{5}
+\]
+To see the normalization, let $Q$ be the positive graph Laplacian. Gaussian domination~\cite[Theorems 3.3 and 5.6]{biskup} maximizes the spin sum with exponent $-K(\sigma+af)^\top Q(\sigma+af)/2$ at $a=0$. Differentiating twice gives $K\langle(\sigma^\top Qf)^2\rangle\le f^\top Qf$. Use real and imaginary parts of a Fourier mode and its eigenvalue $2\sum_j(1-\cos p_j)$.
+
+For fixed transverse momentum it is even and nonincreasing in the remaining absolute frequency on $[0,\pi]$. To verify this, use the layer transfer matrix $T$ in that direction, splitting the intralayer interaction equally. It is a positive diagonal congruence of a tensor power of the two-spin matrix with eigenvalues $e^K\pm e^{-K}$ and is positive definite. The transverse spin sum $M^{-(d-1)/2}\sum_x e^{iq\cdot x}\sigma_x$ at transverse momentum $q$ acts diagonally on a layer. In a real orthonormal eigenbasis its complex matrix is symmetric. The trace of its two insertions, the second conjugated, at separation $l$ consequently has terms proportional to $\lambda_i^{M-l}\lambda_j^l$ with symmetric nonnegative weights. Pairing eigenvalues of ratio $\rho<1$ and summing in $l$ at frequency $\theta$ gives a positive multiple of
+\[
+        \frac{(1-\rho^M)(1-\rho^2)}{1+\rho^2-2\rho\cos\theta}.
+\]
+Equal eigenvalues contribute only at zero axial frequency.
+
+\subsection{The sampled sum}
+
+Restore all missing bonds. The lower layer of ports contributes, including the origin,
+\[
+ S=\frac{1}{L^{d-1}M}
+      \sum_{\alpha\in(\Z/L\Z)^{d-1}}\ \sum_{j\in\Z/M\Z}
+          \widehat G(2\pi\alpha/L,2\pi j/M).
+\]
+The upper layer inserts a phase of modulus one, so $X\le2S-1$. Write $h=M/L$ for the frequency stride in this paragraph. If $f$ is nonnegative, even and decreasing in the absolute frequency index, then
+\[
+ h\sum_{a\ne0\bmod L} f(ah)\le\sum_{i\bmod M} f(i).
+\]
+On each half-axis, the sum on the interval from $(a-1)h$ to $ah$, with half weight at both ends, dominates $hf(ah)$ for $1\le a\le L/2$. Add the two estimates. Each fine-grid point has weight one. The coarse sum counts the point at frequency $\pi$ twice, so dropping one copy gives the displayed inequality.
+
+For $\alpha$ with all entries nonzero, apply this comparison in each horizontal direction. The contribution is at most the fine-grid average $G_{T_M}(0,0)=1$. If exactly $l$ horizontal components are nonzero, $1\le l\le d-2$, apply it in those $l$ directions. First cap the zero vector's value at $C_dM^2$, choosing the cap above all nonzero modes by (5) and leaving the zero value unchanged if already smaller. This preserves the required order and all samples under consideration. The resulting $(l+1)$-dimensional average is $O_d(\log M)$ if $l=1$ and $O_d(1)$ otherwise, by summing (5) in shells. Its multiplier is $L^{-(d-1-l)}$.
+
+Finally put $\chi_M=\widehat G(0)$. When $\alpha=0$, separate the origin. Integral comparison in periodic representatives gives
+\[
+ M^{-1}\sum_{j\ne0}\min(\chi_M,C_d M^2/|j|^2)\le C'_d\sqrt{\chi_M}.
+\]
+One can split the sum at $M/\sqrt{\chi_M}$, using the full inverse-square sum if the split falls below one. Combining the three contributions gives, throughout the window,
+\[
+ S\le 1+C_d\frac{\log M}{L}
+       +C_d\frac{\sqrt{\chi_M}}{L^{d-1}}+\frac{\chi_M}{L^{d-1}M}.    \tag{6}
+\]
+
+Below $K_d$, Liu, Panis and Slade~\cite[Theorem 2.1, (2.7)]{lps} give $\chi_M\le\chi_{\Z^d}$ by periodization in every dimension. Write $\Delta=K_d-K$. For the bulk susceptibility use Aizenman and Fern\'andez~\cite[Appendix A, (A.7), (A.9) and (A.21)]{af} with density parameter $s=d/2$. For $s>2$ we use (A.21) directly, where the bound on $\Delta$ is proportional to $\chi_{\Z^d}^{-1}$. Thus
+\[
+ \chi_{\Z^d}\le C_d
+ \begin{cases}
+  \Delta^{-2},&d=3,\\
+  \Delta^{-1}(1+|\log\Delta|),&d=4,\\
+  \Delta^{-1},&d\ge5 .
+ \end{cases}
+\]
+At $\Delta=D a_d(L)$, the last term of (6) is $O_d(1/D)$ or smaller for large $L$. The square-root term is $O_d(1/D)$ in dimension three and tends to zero in higher dimensions at fixed $D$. Taking $D$ sufficiently large and then $L$ large gives $F_+<1$ by (2).
+
+\section{How a path protects a distant spin correlation}\label{path}
+
+For the reverse comparison we must control the correlation lost when bonds are removed. We prove that it suffices to measure losses between consecutive sites of a path. For a nearest-neighbour path these are local changes in the energy, which we can estimate by counting the removed bonds.
+
+\begin{theorem}\label{loss}
+Consider two finite zero-field Ising ferromagnets on the same vertex set with couplings ordered edge by edge. Write $G_1$ for the stronger correlations and $G_0$ for the weaker ones. On a fixed list $\pi=(z_0,\ldots,z_n)$ define
+\[
+  \mu_i=\min_{x,y\in\pi}G_i(x,y),\qquad d(x,y)=G_1(x,y)-G_0(x,y).
+\]
+Then
+\[
+ \mu_0^3\ \ge\ \mu_1^3-3\left(\sum_{i=1}^n\sqrt{d(z_{i-1},z_i)}\right)^2. \tag{7}
+\]
+The same conclusion holds for free limits on a common locally finite graph.
+\end{theorem}
+\begin{proof}
+Decrease the couplings linearly from system 1 to system 0, with interpolation time $r\in[0,1]$. At a fixed time, for a bond $b=uv$ write
+\[
+ D_b(x,y)=\Cov(\sigma_u\sigma_v,\sigma_x\sigma_y),\quad
+ U_x=G(x,u),\quad V_x=G(x,v),\quad p=(U+V)/2.
+\]
+By Ding, Song and Sun~\cite[Corollary 1.3]{dss}, the truncated $uv$ correlation is maximized at zero among all real external fields. Its Hessian there is negative semidefinite. This signed-field argument also occurs in the prediction estimates of Huang~\cite[(3.5)]{huang}. In a field direction $f$ the second derivative is
+\[
+  \sum_{x,y} f_x f_y D_b(x,y)
+   -2\Big(\sum_x f_x U_x\Big)\Big(\sum_y f_y V_y\Big).
+\]
+The two linear factors come from differentiating the product of means. Thus $UV^\top+VU^\top-D_b\succeq0$. Add $(U-V)(U-V)^\top/2$ to obtain $2pp^\top-D_b\succeq0$. Its diagonal is $2p_x^2$, so a Gram representation gives unit vectors $w_x$ satisfying
+\[
+              D_b(x,y)=p_xp_y\|w_x-w_y\|^2.                       \tag{8}
+\]
+When $p_x=0$ the corresponding Gram row vanishes and one may use any unit vector.
+
+Let $\mu$ be the current minimum over all pairs on the list. Griffiths gives $p_i\ge G(i,x)p_x\ge\mu p_x$ for sites $i,x$ on the list. Apply this at both ends of each step, using $x$ at one end and $y$ at the other. The triangle inequality in (8) gives
+\[
+ \mu\sqrt{D_b(x,y)}\le\sum_{e\in\pi}\sqrt{D_b(e)}
+\]
+for every pair $x,y$ on the list. The sum runs over consecutive pairs with multiplicity. Multiply the inequality for each bond by the square root of its rate of coupling decrease, and take the Euclidean norm over bonds. Minkowski's inequality replaces $D_b$ by $-\dot G$ in the last display. The minimum of finitely many smooth functions is Lipschitz and differentiates almost everywhere as a minimizing pair. Thus
+\[
+ -\frac{d}{dr}\mu^3
+ \le 3\left(\sum_{e\in\pi}\sqrt{-\dot G(e)}\right)^2 .
+\]
+Integrate and apply Minkowski in $L^2(dr)$ to obtain (7). For free limits take simultaneous finite exhaustions, keeping the list fixed.
+\end{proof}
+
+\paragraph{Why the entire path enters the minimum.}
+In (8) the normalization of a site depends on the bond being changed. A small loss on an edge can reflect a small normalization. Comparing every site to both endpoints is what lets us apply an ordinary triangle inequality. No lower bound during the interpolation has to be supplied by the user of (7).
+
+\section{Above the transition on the intact torus}\label{intact}
+
+Suppose $d\ge3$. Let $\delta=\delta_M>0$ tend to zero so slowly that $M\delta^6/(\log M)^2\to\infty$. For some $c_d>0$ and all sufficiently large even $M$ we claim
+\[
+           \min_{x,y\in T_M} G_{T_M,K_d+\delta/2}(x,y)\ge c_d\delta.
+                                                                       \tag{9}
+\]
+We first obtain this estimate at short distances by comparing two boundary conditions in a box. A spatial average then detects a large constant Fourier mode. At larger separations we show that the remaining modes cannot cancel it.
+
+\paragraph{Short separations.}
+In a cube of side $M/2$ compare free and plus boundary conditions at $K\in J_0=[K_d+\delta/4,K_d+\delta/2]$. Add one freely summed spin to both systems. Keep it isolated in the free system and join it along each missing boundary bond in the plus system. Conditioning this spin to be positive leaves even products unchanged. Throughout the cube the stronger pair correlations are at least
+\[
+              m_{\Z^d}(K)^2\ge 1-(K_d/K)^2\ge c_d\delta .
+\]
+Here $m_{\Z^d}(K)$ is the spontaneous magnetization. The positive field selects the phase before it is sent to zero. No fixed nonzero field occurs in (9). The one-spin means with plus boundary dominate the infinite-volume mean by conditioning the exterior at positive field and then letting the field decrease to zero. Apply Griffiths and the magnetic bound of Duminil-Copin and Tassion~\cite[Theorem 2.1]{dct}.
+
+For each bond in the central cube of side $\lfloor M/8\rfloor$, the integral over $J_0$ of the excess of the plus pair correlation over the free one is $O_d(1/M)$. To prove this, translate a smaller cube of side $\lfloor M/8\rfloor$ so that any specified parallel bond in it is carried to the given one. In the weaker model delete the exterior of the translate. In the stronger model couple every vertex outside the translate to the extra spin with strength tending to infinity, adding any absent couplings. Both changes enlarge the pair difference by Griffiths. Average over the $\asymp_d M^d$ placements. The integrated sum in the smaller cube is bounded by the log partition ratio with and without its boundary couplings, since the derivative also contains nonnegative boundary terms. That ratio in logarithmic units is $O_d(M^{d-1})$ by counting the boundary edges.
+
+Let $R=\lceil A_0\log M/\delta\rceil$, with $A_0$ fixed for now. For any displacement of maximum norm at most $R$, a central coordinate path has at most $dR$ steps. The squared sum in (7), averaged over $J_0$, is $O_d(R^2/(M\delta))=o(\delta^3)$ by Cauchy--Schwarz. At some coupling in $J_0$, (7) gives a free correlation at least $c'_d\delta$. Embed the free cube in the torus and increase the coupling to $K_d+\delta/2$. This works for each displacement separately, with the same final coupling.
+
+\paragraph{From a local average to the constant mode.}
+Put $a=\widehat G(0)/M^d$ at this final coupling. Average the two sites independently over a cube of side $R$. By the short-distance result the average is at least $c'_d\delta$. If $f$ is uniform probability on the cube, the nonconstant contribution is bounded by
+\[
+  \frac{C_d}{M^d}\sum_{p\ne0}|p|^{-2}|\widehat f(p)|^2
+  \le C'_d R^{2-d}.
+\]
+Indeed use $|\widehat f|\le1$ up to frequency $1/R$ and Parseval above it. This is $o(\delta)$, so $a\ge c''_d\delta$, with a constant independent of the fixed choice $A_0\ge1$.
+
+For a displacement of maximum periodic coordinate $r\ge R$, sum first in the corresponding frequency. Omit the origin from the sum. Along each half-row the coefficients are monotone, so summation by parts bounds the absolute sum by $C(M/r)$ times the largest remaining coefficient on that row. By (5) these maxima sum to at most
+\[
+ C_d M^2\left(1+\sum_{1\le j\le M} j^{d-4}\right)
+ \le C'_d M^{d-1}\log M
+\]
+over transverse frequencies. Hence $|G(0,x)-a|\le C_d\log M/r$. Choosing $A_0$ large proves (9).
+
+\section{Keeping enough correlations after the deletions}\label{route}
+
+Let $d\ge3$, $\delta=D L^{-(d-2)/(4d)}$ and $J_1=[K_d+\delta/2,K_d+\delta]$. For every fixed $D>0$, $M=4L^2$ satisfies the condition for (9). Take any
+\[
+ w=(Li,0),\qquad 0<\|i\|_\infty\le\lfloor\sqrt L\rfloor .
+\]
+Temporarily restore the deleted bonds at $o$ and $w$ to form $A'$. For each torus bond $e$ define
+\[
+ W_e=\int_{J_1}\big(G_{T_M,K}(e)-G_{A',K}(e)\big)\,dK .
+\]
+Here $G(e)$ always means the correlation of the endpoints, even if the bond is absent.
+
+\paragraph{Two estimates for the same loss.}
+Within distance $L/8$ of either endpoint, $W_e\le C_d/L$. To see this, tile the torus by cubes of side $L/2$ and delete the bonds between them. The integral of the sum of the differences on internal edges, per tile, is at most $C_d L^{d-1}$. This follows by differentiating the log partition ratio, using positivity for the missing edges, and bounding its final value by the number of cut edges times $K$. Every placement of a tile with $e$ internal is intact in $A'$. Average the free-tile comparison over the $\asymp_d L^d$ placements, as in Section~\ref{intact}.
+
+A second bound applies to any box of radius $C r$ about either endpoint, with $C$ fixed. The sum of $W_e$ there is $O_{d,C}((1+r/L)^{d-1})$. Indeed replace $A'$ by $A$, which increases every loss. The integrated sum on the whole torus is at most $(K_d+\delta)(M/L)^{d-1}$ by the same partition comparison. On a missing edge the derivative includes the full torus correlation, which dominates the difference. Assign edges by their starting sites in the positive coordinate directions. Horizontal translations make the sum equal in all $(M/L)^{d-1}$ columns of horizontal side $L$ and full height. Count the columns met by the box.
+
+\paragraph{A path using both estimates.}
+Put $N=\lfloor L^{3/2}\rfloor$. Choose an apex at height $2N$ whose horizontal coordinates are independent uniform integers in $[-N,N]$. From each endpoint follow the straight segment to the apex, rounding the horizontal coordinates down at integer heights. To pass to the next height first make the required horizontal steps in fixed coordinate order and then take one vertical step. The two legs give a path, with repetitions allowed.
+
+On a leg at heights $r$ through $2r-1$, for dyadic $1\le r\le 2N$ and truncated at the apex, the path uses $O_d(r)$ edges within distance $C_dr$ of the starting point. Each edge has probability at most $C_d r^{1-d}$ of being used. Indeed its height determines the interpolation fraction up to one step. The rounded horizontal position must be within bounded distance of the edge, leaving $O(N/r)$ possible apex values per coordinate. If $p_e$ denotes these use probabilities on the leg, then $\sum p_e^2\le C_d r^{2-d}$.
+
+Up to $r=L^{1/d}$ the first loss estimate bounds the expected sum of $\sqrt{W_e}$ on such a segment by $C_d r/\sqrt L$, including the initial steps at height zero. Beyond it Cauchy--Schwarz and the second estimate give
+\[
+             \sum p_e\sqrt{W_e}
+             \le C_d r^{(2-d)/2}(1+r/L)^{(d-1)/2}.
+\]
+Sum the geometric progressions below and above $L$. There is a fixed path from $o$ to $w$ with
+\[
+ \sum_{e\in\pi}\sqrt{W_e}
+ \le C_d\big(L^{-(d-2)/(2d)}+\sqrt N/L^{(d-1)/2}\big)
+ \le C'_d L^{-(d-2)/(2d)} .
+\]
+
+The path now stays fixed as the coupling varies. By Minkowski in $L^2(J_1)$ the square of the path sum in (7) at some $K_w\in J_1$ is at most $C_d L^{-(d-2)/d}/\delta$. Thus (7) and (9) bound the cube of the minimum in $A'$ from below by
+\[
+                  (c_d\delta)^3-C'_d L^{-(d-2)/d}/\delta .
+\]
+The ratio of the error to the positive term is at most $C_d L^{-(d-2)/d}\delta^{-4}=C_d D^{-4}$. This explains the choice of power in $\delta$. Choose $D$ large enough to retain half the first term. Monotonicity transfers the bound for every $w$ to $K_d+\delta$.
+
+\paragraph{Removing the two temporary bonds.}
+Before adding a bond $uv$ put $q=G(u,v)$. Its addition multiplies any positive $G(x,y)$ by at most
+\[
+             \frac{1+t/q}{1+tq}\le 1+t^{-2}
+\]
+when there is an intact three-edge detour. Indeed $q\ge t^3$ and Griffiths gives $q\langle\sigma_x\sigma_y\sigma_u\sigma_v\rangle\le G(x,y)$. Expand the new bond weight. Both detours exist using a horizontal neighbour. Removing the two bonds therefore costs a bounded factor. Summing over the targets gives $X\ge c_d L^{(d-1)/2}\delta\to\infty$, proving $F_->1$ by (2).
+
+\section{A separate argument for the square lattice}\label{plane}
+
+In two dimensions the infrared sum used for (9) is no longer integrable at zero. Planar duality allows us to bypass the constant mode. We use the FK representation with cluster weight two, bond parameter $p=1-e^{-2K}$ and dual parameter given by
+\[
+   \frac{p}{1-p}\frac{p^*}{1-p^*}=2.
+\]
+We use the usual spin coupling, domain Markov property, positive association and rectangle duality as in~\cite{bdc,dgp}. Free spin correlations are free connection probabilities. A wired boundary identifies its vertices for the cluster weight. Crossings below use actual open edges.
+
+Put $\delta=D(\log L)^2/L$. At $K_2-\delta$ the distance of $p$ below $p_c$ is comparable to $\delta$. At $K_2+\delta$ the same holds for $p^*$. For either subcritical parameter, Duminil-Copin, Garban and Pete~\cite[Lemma 2.13]{dgp} bound the wired short crossing probability of an $n\times 2n$ rectangle by $\exp(-2^j)$ at $n=2^j\ell$, where $\ell\le C\delta^{-1}\log(1/\delta)$. Choose $j$ so that $n$ lies between $L/4096$ and $L/2048$. For $D$ sufficiently large and $L$ large this makes the probability at most $L^{-12}$.
+
+This estimate also applies inside a larger domain since wiring dominates every induced boundary condition. In a rectangle with both sides at least $2n$, a path of maximum-norm diameter at least $2n$ contains a short crossing of an $n\times2n$ subrectangle, possibly rotated. Follow it from one extreme until the first displacement $n$ in any coordinate. The transverse range fits in an interval of length $2n$ inside the domain. In the longitudinal direction take the segment after the last visit to the starting level. There are $O(M^2)$ possible rectangles for all domains used below. In particular at the higher coupling a specified crossing of a free rectangle with both sides at least $4n$ fails with probability $O(L^{-8})$. Failure gives a transverse dual crossing with the subcritical parameter. Dropping its boundary half-edges leaves an interior dual path of diameter at least $4n-2$ in a domain with both sides at least $2n$, to which the wired bound applies.
+
+At the lower coupling any connection in the intact torus to another port, except the opposite end of the deleted bond at the origin, must first leave a neighbourhood of radius $n$. Use the same first-displacement argument in a local chart. Even summing this bound over all ports gives $X\le1+o(1)$, so $F_+<1$.
+
+At the higher coupling take $w=(Li,0)$ for $1\le i\le L$ and restore the two endpoint bonds as in Section~\ref{route}. Around each endpoint take the square of radius $R=16\lfloor L/64\rfloor$ in maximum norm. Both squares are intact. Use four side strips between radii $R/2+1$ and $R-1$, each of width at least $4n$. Four crossings along these strips give an enclosing open circuit with probability $1-O(L^{-8})$ even in the free square. Each strip runs the full length of a side so adjacent crossings intersect.
+
+The probability that the centre connects to an enclosing circuit in this annulus is at least $(1-O(L^{-8}))m_{\Z^2}(K)$. To see this, order simple circuits enclosing the inner square by inclusion of their filled interiors. Two incomparable circuits meet in at least two vertices. Their union remains connected upon removal of any vertex, so its exterior boundary is itself a simple open circuit enclosing both. Thus there is a unique outermost circuit whenever one exists. A circuit enclosing the filled interior of a given candidate uses no edges strictly inside that candidate. Thus we can test for a larger circuit by inspecting the exterior and the candidate itself. Selection of the outermost one therefore leaves all strictly interior edges unexamined. The domain Markov property gives wired boundary inside. Connection to this boundary dominates the infinite-volume magnetization by the plus-boundary comparison in Section~\ref{intact}. This lower bound applies in the larger graph by monotonicity of the event that there exists such a connected circuit.
+
+To join the circuits, take two vertical crossings of width $R/2$ centred horizontally at the endpoints and running from height $-R/4$ to $-2R$. Take a horizontal crossing between heights $-2R$ and $-3R/2$ spanning both widths. These rectangles lie below the deleted edges and fit without wrapping. Each vertical crossing starts inside the corresponding circuit and must intersect both that circuit and the horizontal crossing. Positive association for the two centre events and the three crossings gives
+\[
+              G_{A'}(o,w)\ge (1-o(1))m_{\Z^2}(K)^2\ge c\delta
+\]
+by~\cite[Theorem 2.1]{dct}. The detours of Section~\ref{route} still apply. Thus $X\ge c'L\delta\to\infty$ and $F_->1$.
+
+\section{Proofs of the two approximation theorems}\label{finish}
+
+The estimates above answer two different questions. First, where are the transitions of the entire family? Second, after we fix every neighbourhood frequency at a prescribed radius, how much of that interval remains?
+
+\subsection{Proof of Theorem~\ref{main} (location and width of the interval)}\label{finishone}
+
+\paragraph{Location.}
+For $d\ge3$, Section~\ref{hot} puts even the largest response below one at $K_d-C_d a_d(L)$. Section~\ref{route} puts even the smallest above one at $K_d+C_d b_d(L)$. Section~\ref{plane} gives the same two strict inequalities for $d=2$. Both test couplings lie in our fixed window for sufficiently large $L$.
+
+\paragraph{Width and local geometry.}
+By Lemma~\ref{criterion} and the crossing argument in Section~\ref{tuning}, the critical couplings fill the interval between the two extreme crossings. Its width is at least $c_d M^{-d}=c_d 4^{-d}L^{-2d}$. This proves part 2. The distance to the nearest port in Section~\ref{blocks} gave the uniform ball estimate in part 1.
+
+\paragraph{Computable targets.}
+Given a computable $K$ in this interval, compute $t$, $X$ and $s$ by elementary functions and finite spin sums. Equation (4) specifies $U$. Solving (3) for the required response of the adjustable factor gives
+\[
+                        R=\frac{U}{1+jsU/(1+s)}.
+\]
+Use Lemma~\ref{tune} to compute the decisions. The word tests in that lemma and free-product normal form now generate each requested finite ball. The chain length is fixed in Section~\ref{blocks}. The starting level can be chosen by the strict rational tests in~\cite[\S5.3]{comp}. Finally the interval has nonempty interior and contains both rationals and nonzero rational multiples of $\pi$. This proves part 3 and completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{indist} (fixed neighbourhood frequencies)}\label{finishtwo}
+
+We now fix $K_0$ in the interior of that interval. We will choose a single graph with critical coupling $K_0$ so that every finite prefix still allows critical couplings on both sides of $K_0$. Keeping a sufficiently long prefix will preserve all balls of a given radius.
+
+\paragraph{From a response interval to a coupling interval.}
+For any prefix the extreme completions are fixed graphs by Lemma~\ref{tune}. The crossing argument in Section~\ref{tuning} therefore gives an interval of critical couplings for all completions of that prefix. If the next decision has level $i$, the largest value of $R$ after a zero exceeds the smallest after a one by at least $c_d e^{-C_d i}$. The same lower bound, with adjusted constants, holds for the difference in $\log F$. Indeed (3) has derivative at least one, $Y$ is bounded above and the common factor $t^2X$ cancels.
+
+\paragraph{Reversing the order.}
+A larger response reaches one at a smaller coupling. For a parent interval $[a,d']$, write $[a,b']$ for the interval from a one and $[c',d']$ for that from a zero. At $c'$ the largest $F$ after a zero equals one. Hence the smallest $F$ after a one has logarithm at most $-c_de^{-C_di}$ there. Its logarithm reaches zero at $b'$. Applying the uniform Lipschitz bound in Section~\ref{tuning} to this fixed completion gives
+\[
+                         b'-c'\ge c_d L^{-2d}e^{-C_d i}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+ \fill[sea!9] (3.3,-.25) rectangle (6.6,1.35);
+ \draw[thin,dashed,ink!75] (4.95,-.32) -- (4.95,1.47);
+ \node[anchor=east] at (-.68,1) {Larger response};
+ \node[anchor=east] at (-.68,0) {Smaller response};
+ \draw[very thick,sea] (0,1) node[left] {$a$} -- (6.6,1) node[right] {$b'$};
+ \draw[very thick,ink] (3.3,0) node[left] {$c'$} -- (9.9,0) node[right] {$d'$};
+ \foreach \x/\y in {0/1,6.6/1,3.3/0,9.9/0}{\fill[ink] (\x,\y) circle(2pt);}
+ \node[fill=sea!9] at (4.95,.5) {overlap};
+\end{tikzpicture}\par
+\small The dashed line bisects the overlap of the two coupling intervals.
+\end{center}
+If $K_0\le (b'+c')/2$, keep $[a,b']$. Otherwise keep $[c',d']$. The distance of $K_0$ to either new endpoint is at least the smaller of its previous margin and half the overlap. This procedure selects a single infinite sequence. At $K_0$ the two extreme values of $F$ for each successive prefix bracket one and converge to the response of the selected graph $G_0$ by continuity in the decisions. Thus $K_c(G_0)=K_0$.
+
+\paragraph{What a ball can detect.}
+Fix the answers of this sequence through level $i_0+2r+C_d$, rounding up, where $i_0$ is the starting level. The marked balls in the adjustable Cayley graph then agree to radius $r+O_d(1)$. Indeed a marked ball of radius $R$ is determined by the words of length at most $2R+1$ that return to the identity, including those testing adjacency. A change at level $i$ requires a word of length at least $4i$ in either construction. Adding the free involutions preserves agreement by free-product normal form.
+
+For clarity, the additive constant need only allow travel from a representative inside a replacement chain to an old site and inspection of one incident chain. Their lengths are bounded in terms of $d$. Projecting a walk to old sites never increases its length. Upon leaving a block, a ball explores a fresh copy at a known entrance, with no possible shortcut through another branch because every joining edge is a bridge. Consequently the balls agree at each of the representatives indexed in Section~\ref{blocks}, including those of type $B$. Their weights also agree. All completions therefore have the same $\mu_r$.
+
+The smallest guaranteed margin through that level is at least $\eta_r$ after absorbing the fixed offset and the factor of two into the constants. Every point within that margin is attained by a completion, which proves Theorem~\ref{indist}. \hfill$\square$
+
+\section{What the approximations tell us about the lattice}\label{meaning}
+
+\subsection{The same limit with different arithmetic}\label{endpoint}
+
+Each interval $I_{d,L}$ contains rational numbers, algebraic numbers of any prescribed degree $a\ge2$ and transcendental numbers. For the second assertion, translate and rescale $\sqrt[a]{2}$ by rationals, using Eisenstein's criterion. Replacing the radical by $\pi$ gives computable transcendental examples. For sufficiently large $L$ we can find two rationals strictly inside the interval by testing for strict crossings, since the two extreme responses are computable by the ball estimate in~\cite[\S2, (3)]{comp}. The same arithmetic choices are possible with a common law $\mu_r$ at any prescribed finite radius $r$. Choose the targets inside the smaller interval in Theorem~\ref{indist}.
+
+\paragraph{The left endpoint.}
+For $d\ge3$ the largest response comes from the regular tree, including any extra involutions, so $Y=bs/(1-(b-1)s)$. The finite high-temperature expansions express $X$ and $s$ as rational functions of $t$ with rational coefficients. Clearing the denominators of $F_+(K)=1$ gives a nonzero polynomial in $t$, since $F_+$ is strictly increasing. At the left endpoint, therefore, both $t$ and $e^{2K}=(1+t)/(1-t)$ are algebraic. Since $K>0$, the Hermite--Lindemann theorem implies that $K$ is transcendental.
+
+\paragraph{The polynomial in dimension three.}
+For a block $U$, let $D_U(t)=\sum_{\partial E=\varnothing}t^{|E|}$, summing over edge sets of $U$ with no odd vertices. Let $N_A$ sum the weights of edge sets with exactly two odd vertices, the entrance and any one exit. Define $N_D$ similarly with the two terminals as odd vertices. Then $X=N_A/D_A$ and $s=t^2N_D/D_D$. Substituting $b=5$ gives
+\[
+ P_L(t)=D_A D_D-4t^2D_A N_D-5t^4 N_A N_D
+       =D_A D_D(1-4s)\bigl(1-F_+(K)\bigr).
+\]
+On $[1/6,21/50]$ both denominators are positive and $4s\le4(21/50)^2<1$. Since $F_+$ crosses one exactly once, $t_L=\tanh u_L$ is the unique root of $P_L$ in this interval. Rational bisection locates it to any desired precision for each such $L$. To choose $L$ for a prescribed accuracy in $K_3$ using Theorem~\ref{main}, one would need explicit constants and a starting scale.
+
+\paragraph{Why the reciprocal is an algebraic integer.}
+Since $P_L(0)=1$, the reversed polynomial $x^nP_L(1/x)$, where $n=\deg P_L$, is monic with integer coefficients. Its root $x_L=1/t_L=\coth u_L$ is therefore an algebraic integer. In fact $x_L$ is irrational for all sufficiently large even $L$. Qiu's bounds~\cite[Theorem~1.1]{qiu} give
+\[
+             \frac32<e^{2K_3}<\frac53,
+       \qquad 4<\coth K_3=\frac{e^{2K_3}+1}{e^{2K_3}-1}<5 .
+\]
+Thus $4<x_L<5$ for large $L$ by convergence. If $x_L$ were rational, the rational root theorem would force it to be an ordinary integer.
+
+\paragraph{Agreement of the two definitions of the transition.}
+Qiu uses the zero-field plus state on $\Z^3$. To compare it with our vanishing-field definition, fix $K$ and write $p(h)$ for the pressure per site. The free and plus pressures have the same limit because the boundary contribution per site vanishes. Convexity on finite cubes, followed by the volume limit, gives for $h>0$
+\[
+ m_+(K,0)\le \frac{p(h)-p(0)}{h}\le m_{\rm free}(K,h).
+\]
+For the left inequality, each zero-field mean in a finite cube with plus boundary dominates the infinite plus mean. For the right inequality, each free mean at positive field is bounded above by the infinite free mean. Letting $h\downarrow0$ gives $m_+(K,0)\le m_{\Z^3}(K)$. Conversely, the mean at the centre of any fixed cube with plus boundary dominates $m_{\rm free}(K,h)$ at the same field. Sending $h$ to zero before enlarging the cube gives the reverse inequality.
+
+\paragraph{What can be inferred about the limit?}
+The identities $P_L(t_L)=0$ by themselves give no polynomial equation for $\tanh K_3$. A uniform grid gives a rational in $I_{d,L}$ with reduced denominator $q\le C_dL^{2d}$. In dimension three this guarantees only $O(q^{-1/72})$ accuracy. To exclude algebraic irrationality by Roth's theorem~\cite{roth} would require infinitely many distinct approximations with error below $q^{-2-\epsilon}$ for some fixed $\epsilon>0$. In dimension two the rational critical couplings converge to the known transcendental value $K_2=\tfrac12\log(1+\sqrt2)$.
+
+\subsection{Why the number of ports matters}
+Delete only one edge per torus, leaving two ports. Reflection alone acts transitively on them. The same local limit holds for each fixed radius $r$. Indeed the probability of sampling a site in $B$ is $O_d(M^{-d})$, and at most $O_d((r+1)^d)$ sites of the torus are within distance $r$ of either port. This argument also works for $r=o(M)$.
+
+There is now just one exit from $A$, so $X\le1$ at every coupling. By (2) and Lemma~\ref{criterion} all critical couplings are at least $\arctanh(21/50)>K_d$. They are finite, since the single exit in $A$ and two exits in a finite connected piece of $B$ give a product tending to two as $K\to\infty$. Thus even among regular bipartite quasi-transitive graphs with this sampling rule, local convergence alone gives no such control.
+
+\section*{Scope of the Lean proofs}
+The companion~\cite{lean} checks the analytic argument for (7) from scalar field and moment hypotheses. This includes the passage to a distance inequality and interpolation through the minimum. It also checks parts of the transfer, sampling and path estimates, interval selection with fixed initial answers, the one-step margin estimate in Theorem~\ref{indist} and some counting estimates underlying the Cayley input. Lemma~\ref{tune} uses the fixed-temperature result of~\cite[Proposition 2]{comp}. The arithmetic arguments in Section~\ref{endpoint} are given on paper. The graph constructions, their interpretation as spin systems, the lattice estimates, the planar crossing events and the identification of equal rooted balls remain arguments in the text. Neither Theorem~\ref{main} nor Theorem~\ref{indist} has been formalized in full.
+
+\paragraph{Authorship and use of AI.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{gks} D. G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+\bibitem{be} I. Benjamini and D. Ellis.
+On the structure of graphs which are locally indistinguishable from a lattice.
+\emph{Forum Math. Sigma} \textbf{4} (2016), e31. \href{https://doi.org/10.1017/fms.2016.30}{doi:10.1017/fms.2016.30}.
+\bibitem{bod} T. Bodineau. Slab percolation for the Ising model.
+\emph{Probab. Theory Relat. Fields} \textbf{132} (2005), 83--118.
+\href{https://doi.org/10.1007/s00440-004-0391-6}{doi:10.1007/s00440-004-0391-6}. \arx{math/0309300}.
+\bibitem{sev} F. Severo. Slab percolation for the Ising model revisited.
+\emph{Electron. Commun. Probab.} \textbf{29} (2024), no.~22.
+\href{https://doi.org/10.1214/24-ECP590}{doi:10.1214/24-ECP590}. \arx{2312.06831}.
+\bibitem{slabs} H. Duminil-Copin and V. Tassion. A note on Schramm's locality conjecture for random-cluster models.
+In \emph{Sojourns in Probability Theory and Statistical Physics II} (2019), 123--134.
+\href{https://doi.org/10.1007/978-981-15-0298-9_5}{doi:10.1007/978-981-15-0298-9\_5}. \arx{1707.07626v2}.
+\bibitem{thesis} I. Koz\'akov\'a.
+\emph{Percolation and Ising Model on Graphs with Tree-like Structure}.
+PhD dissertation, Vanderbilt University, 2008.
+\href{https://ir.vanderbilt.edu/items/e834fd3b-c31b-4ef9-b20a-50d268d49a92}{Vanderbilt repository}. \href{https://ir.vanderbilt.edu/bitstreams/4cb49cd9-0fe2-48d9-8f57-07c8eb7c617c/download#page=42}{Free products, \S V.1}.
+\bibitem{mc} A. Mozeika and A. C. C. Coolen. Spin systems on hypercubic Bethe lattices. A Bethe--Peierls approach. \emph{J. Phys. A} \textbf{48} (2015), 255001. \href{https://doi.org/10.1088/1751-8113/48/25/255001}{doi:10.1088/1751-8113/48/25/255001}. \arx{1412.6362v2}.
+\bibitem{blanchi} L. Blanchi.
+Percolation thresholds and phase diagrams of Cayley graphs.
+\href{https://hexagonmath.org/2612.10514v1}{Hexagon 2612.10514v1} (2026).
+\bibitem{speed} L. Blanchi. The joint range of Cheeger constants and random walk speeds on Cayley graphs. \href{https://hexagonmath.org/2612.03720v1}{Hexagon 2612.03720v1} (2026).
+\bibitem{comp} K. H\"ubner. \emph{Prescribing the Ising critical coupling on Cayley graphs}. \href{https://hexagonmath.org/2612.11626v1}{Hexagon 2612.11626v1} (2026), \S5.3, Proposition~2, and \S2, equation~(3).
+\bibitem{bdc} V. Beffara and H. Duminil-Copin. Smirnov's fermionic observable away from criticality. \emph{Ann. Probab.} \textbf{40} (2012), 2667--2689. \href{https://doi.org/10.1214/11-AOP689}{doi:10.1214/11-AOP689}. \arx{1010.0526v3}.
+\bibitem{ghs} R. B. Griffiths, C. A. Hurst and S. Sherman.
+Concavity of magnetization of an Ising ferromagnet in a positive external field.
+\emph{J. Math. Phys.} \textbf{11} (1970), 790--795.
+\href{https://doi.org/10.1063/1.1665211}{doi:10.1063/1.1665211}.
+\bibitem{lebowitz} J. L. Lebowitz.
+GHS and other inequalities.
+\emph{Commun. Math. Phys.} \textbf{35} (1974), 87--92.
+\href{https://doi.org/10.1007/BF01646608}{doi:10.1007/BF01646608}.
+\bibitem{biskup} M. Biskup. Reflection positivity and phase transitions in lattice spin models. \emph{Lecture Notes in Math.} \textbf{1970} (2009), 1--86. \href{https://doi.org/10.1007/978-3-540-92796-9_1}{doi:10.1007/978-3-540-92796-9\_1}. \arx{math-ph/0610025v2}.
+\bibitem{lps} Y. Liu, R. Panis and G. Slade. The torus plateau for the high-dimensional Ising model. \emph{Commun. Math. Phys.} \textbf{406} (2025), 159. \href{https://doi.org/10.1007/s00220-025-05321-6}{doi:10.1007/s00220-025-05321-6}. \arx{2405.17353v2}.
+\bibitem{af} M. Aizenman and R. Fern\'andez. On the critical behavior of the magnetization in high-dimensional Ising models. \emph{J. Stat. Phys.} \textbf{44} (1986), 393--454. \href{https://doi.org/10.1007/BF01011304}{doi:10.1007/BF01011304}.
+\bibitem{dss} J. Ding, J. Song and R. Sun. A new correlation inequality for Ising models with external fields. \emph{Probab. Theory Relat. Fields} \textbf{186} (2023), 477--492. \href{https://doi.org/10.1007/s00440-022-01132-1}{doi:10.1007/s00440-022-01132-1}. \arx{2107.09243v3}.
+\bibitem{huang} T. C. Huang. Construction of the three-dimensional Ising conformal field theory. \href{https://hexagonmath.org/2612.02399v2}{Hexagon 2612.02399v2} (2026).
+\bibitem{dct} H. Duminil-Copin and V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model.
+\emph{Commun. Math. Phys.} \textbf{343} (2016), 725--745. \href{https://doi.org/10.1007/s00220-015-2480-z}{doi:10.1007/s00220-015-2480-z}. \arx{1502.03050}. Correction, \emph{Commun. Math. Phys.} \textbf{359} (2018), 821--822. \href{https://doi.org/10.1007/s00220-018-3118-8}{doi:10.1007/s00220-018-3118-8}.
+\bibitem{dgp} H. Duminil-Copin, C. Garban and G. Pete. The near-critical planar FK-Ising model. \emph{Commun. Math. Phys.} \textbf{326} (2014), 1--35. \href{https://doi.org/10.1007/s00220-013-1857-0}{doi:10.1007/s00220-013-1857-0}. \arx{1111.0144v4}.
+\bibitem{qiu} Z. Qiu. Upper and lower bounds for the critical point of the three-dimensional Ising model. \arx{2611.31872} (2026), Theorem~1.1.
+\bibitem{roth} K. F. Roth. Rational approximations to algebraic numbers. \emph{Mathematika} \textbf{2} (1955), 1--20. \href{https://doi.org/10.1112/S0025579300000644}{doi:10.1112/S0025579300000644}.
+\bibitem{lean} K. H\"ubner. \emph{\PaperTitle}. Lean companion, version 1.1.0 (2026). Lean 4.29.0. \href{https://github.com/huebner21/ising-cubic-approximation/tree/8c5728bc69fbb31b1d8599c0e2cd7994aeb1dd47/Lean}{Proofs and scope} and \href{https://github.com/huebner21/ising-cubic-approximation/tree/8c5728bc69fbb31b1d8599c0e2cd7994aeb1dd47/Checks}{finite checks and logs}, commit \texttt{8c5728bc69}.
+
+\end{thebibliography}
+\end{document}
